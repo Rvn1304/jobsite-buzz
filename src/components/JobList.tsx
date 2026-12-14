@@ -118,12 +118,12 @@ export const JobList = ({
                     ))}
                 </div>
             ) : jobs.length === 0 ? (
-                <div className="flex h-96 flex-col items-center justify-center rounded-[40px] border-2 border-dashed border-slate-200 bg-slate-50/50 p-12 text-center text-slate-400 backdrop-blur-sm">
-                    <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center shadow-lg mb-6">
-                        <Briefcase className="h-10 w-10 opacity-20" />
+                <div className="flex h-96 flex-col items-center justify-center rounded-[40px] border-2 border-dashed border-white/10 bg-white/[0.02] p-12 text-center text-slate-400 backdrop-blur-sm">
+                    <div className="w-20 h-20 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shadow-lg mb-6">
+                        <Briefcase className="h-10 w-10 text-slate-400" />
                     </div>
-                    <h3 className="text-2xl font-black tracking-tight text-slate-900">No matching jobs</h3>
-                    <p className="text-slate-500 max-w-sm mt-2 font-medium">We couldn't find any results for your search. Try broadening your keywords or clearing filters.</p>
+                    <h3 className="text-2xl font-black tracking-tight text-white">No matching jobs</h3>
+                    <p className="text-slate-400 max-w-sm mt-2 font-medium">We couldn't find any results for your search. Try broadening your keywords or clearing filters.</p>
                     <Button 
                         variant="link" 
                         onClick={() => setSearchQuery("")}
@@ -213,7 +213,7 @@ export const JobList = ({
                                     <Button
                                         onClick={() => job.company_website && handleApply(job.company_website)}
                                         disabled={!job.company_website}
-                                        className="h-12 px-8 rounded-2xl bg-[#39FF14] hover:bg-[#00C298] text-white font-black tracking-tight transition-all gap-2 shadow-lg shadow-[#39FF14]/10"
+                                        className="h-12 px-8 rounded-2xl bg-[#39FF14] hover:bg-[#2edf0d] text-black font-black tracking-tight transition-all gap-2 shadow-lg shadow-[#39FF14]/10"
                                     >
                                         Apply Now
                                         <ArrowUpRight className="w-4 h-4" />

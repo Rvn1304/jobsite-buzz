@@ -13,25 +13,26 @@ import { ShareMenu } from "@/components/ShareMenu";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
 import type { Tables } from "@/integrations/supabase/types";
+import { fetchRemotiveJobs } from "@/services/remotiveService";
+import { fetchRemoteOKJobs } from "@/services/remoteOkService";
 
 type DbJob = Tables<"jobs">;
 
 export const JobDetails = () => {
   const { id } = useParams<{ id: string }>();
   const [dbJob, setDbJob] = useState<DbJob | null>(null);
+  const [externalJob, setExternalJob] = useState<JobPosting | null>(null);
   const [loading, setLoading] = useState(true);
-  
-  // Check if it's a sample job ID (starts with JB-)
-  const isSampleJob = id?.startsWith("JB-");
-  const sampleJob = isSampleJob ? sampleJobs.find((j) => j.id === id) : null;
+
+  const sampleJob = id ? sampleJobs.find((j) => j.id === id) : null;
 
   useEffect(() => {
-    if (!isSampleJob && id) {
+    if (!sampleJob && id) {
       fetchDbJob(id);
     } else {
       setLoading(false);
     }
-  }, [id, isSampleJob]);
+  }, [id, sampleJob]);
 
   const fetchDbJob = async (jobId: string) => {
     try {
@@ -41,10 +42,49 @@ export const JobDetails = () => {
         .eq("id", jobId)
         .maybeSingle();
 
-      if (error) throw error;
-      setDbJob(data);
+      if (!error && data) {
+        setDbJob(data);
+        return;
+      }
     } catch (error) {
-      console.error("Error fetching job:", error);
+      console.warn("Supabase unavailable for job details, checking external feeds:", error);
+    }
+
+    try {
+      const [remotive, remoteOk] = await Promise.allSettled([
+        fetchRemotiveJobs(),
+        fetchRemoteOKJobs(),
+      ]);
+      const allExternal = [
+        ...(remotive.status === "fulfilled" ? remotive.value : []),
+        ...(remoteOk.status === "fulfilled" ? remoteOk.value : []),
+      ];
+      const match = allExternal.find((item: any) => String(item.id) === jobId);
+      if (match) {
+        setExternalJob({
+          id: String(match.id),
+          title: match.title || "Untitled Role",
+          description: match.description || "",
+          datePosted: match.posted && !isNaN(new Date(match.posted).getTime())
+            ? new Date(match.posted).toISOString().split("T")[0]
+            : new Date().toISOString().split("T")[0],
+          employmentType: "FULL_TIME",
+          hiringOrganization: {
+            name: match.company || "Remote Company",
+            logo: match.logo || undefined,
+          },
+          jobLocation: {
+            addressLocality: match.location || "Remote",
+            addressRegion: "",
+            addressCountry: "Remote",
+          },
+          isRemote: true,
+          directApply: false,
+          applyUrl: match.apply_url || match.link || undefined,
+        });
+      }
+    } catch (err) {
+      console.error("Error fetching external job details:", err);
     } finally {
       setLoading(false);
     }
@@ -87,7 +127,7 @@ export const JobDetails = () => {
     );
   }
 
-  const job = sampleJob || (dbJob ? dbJobToJobPosting(dbJob) : null);
+  const job = sampleJob || externalJob || (dbJob ? dbJobToJobPosting(dbJob) : null);
 
   if (!job) {
     return (
@@ -165,7 +205,7 @@ export const JobDetails = () => {
 
       <Navbar />
 
-      <main className="py-8 lg:py-12">
+      <main className="pt-28 pb-12 lg:pt-32 lg:pb-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav className="mb-6">
