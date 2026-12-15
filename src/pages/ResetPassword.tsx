@@ -15,13 +15,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import Background3D from "@/components/Background3D";
 
 export function ResetPassword() {
     const navigate = useNavigate();
+    const { changePassword } = useAuth();
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [password, setPassword] = useState("");
@@ -36,11 +37,7 @@ export function ResetPassword() {
 
         setLoading(true);
         try {
-            const { error } = await supabase.auth.updateUser({
-                password: password,
-            });
-            if (error) throw error;
-            
+            await changePassword(password);
             toast.success("Security keys rotated. Password updated successfully.");
             setTimeout(() => navigate("/login"), 1500);
         } catch (error: any) {

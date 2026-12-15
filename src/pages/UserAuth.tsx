@@ -24,7 +24,6 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import Navbar from "@/components/Navbar";
 import Background3D from "@/components/Background3D";
@@ -50,7 +49,7 @@ export const UserAuth = () => {
   
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { user, profile, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading, signIn, signUp, signInWithGoogle } = useAuth();
 
   useEffect(() => {
     if (mode === "signup") {
@@ -73,50 +72,14 @@ export const UserAuth = () => {
 
     try {
       if (isLogin) {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: formData.email,
-          password: formData.password,
-        });
-        if (error) throw error;
-
+        await signIn(formData.email, formData.password);
         sonnerToast.success("Authentication secure. Redirecting to workspace...");
-        
-        // Final navigation handled by useEffect above
       } else {
-        const { data: signUpData, error } = await supabase.auth.signUp({
-          email: formData.email,
-          password: formData.password,
-          options: {
-            data: {
-              full_name: formData.fullName,
-              company_name: selectedRole === "recruiter" ? formData.companyName : null,
-              role: selectedRole,
-            },
-          },
+        await signUp(formData.email, formData.password, {
+          fullName: formData.fullName,
+          companyName: selectedRole === "recruiter" ? formData.companyName : null,
+          role: selectedRole,
         });
-        if (error) throw error;
-
-        const newUser = signUpData.user;
-        const newSession = signUpData.session;
-
-        if (newUser && newSession) {
-          // Sync profile
-          await supabase.from("profiles").upsert({
-            id: newUser.id,
-            email: formData.email,
-            full_name: formData.fullName,
-            company_name: selectedRole === "recruiter" ? formData.companyName : null,
-            role: selectedRole,
-            is_premium: false,
-          });
-
-          // Sync role
-          await supabase.from("user_roles").upsert({
-            user_id: newUser.id,
-            role: selectedRole === "user" ? "candidate" : "recruiter",
-          });
-        }
-
         sonnerToast.success("Initialization successful. Welcome to the ecosystem.");
       }
     } catch (error: any) {
@@ -128,20 +91,8 @@ export const UserAuth = () => {
 
   const handleGoogleLogin = async () => {
     try {
-      // Save intended role to localStorage so we can retrieve it after redirect
-      localStorage.setItem("intended_role", selectedRole);
-      
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: window.location.origin + "/auth",
-          queryParams: {
-            access_type: 'offline',
-            prompt: 'consent',
-          }
-        },
-      });
-      if (error) throw error;
+      await signInWithGoogle(selectedRole);
+      sonnerToast.success("Google authentication successful.");
     } catch (error: any) {
       sonnerToast.error(error.message || "Google authentication failed.");
     }

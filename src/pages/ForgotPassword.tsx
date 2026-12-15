@@ -14,12 +14,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import Background3D from "@/components/Background3D";
 
 export function ForgotPassword() {
+    const { resetPassword } = useAuth();
     const [loading, setLoading] = useState(false);
     const [email, setEmail] = useState("");
     const [sent, setSent] = useState(false);
@@ -29,11 +30,7 @@ export function ForgotPassword() {
         setLoading(true);
 
         try {
-            const { error } = await supabase.auth.resetPasswordForEmail(email, {
-                redirectTo: `${window.location.origin}/reset-password`,
-            });
-            if (error) throw error;
-            
+            await resetPassword(email);
             setSent(true);
             toast.success("Security relay initiated. Check your inbox.");
         } catch (error: any) {

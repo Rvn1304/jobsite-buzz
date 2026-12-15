@@ -21,13 +21,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { useAuth } from "@/hooks/useAuth";
 import Navbar from "@/components/Navbar";
 import Background3D from "@/components/Background3D";
 
 export function RecruiterLogin() {
     const navigate = useNavigate();
+    const { signIn, signUp } = useAuth();
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [formData, setFormData] = useState({
@@ -41,14 +42,9 @@ export function RecruiterLogin() {
         e.preventDefault();
         setLoading(true);
         try {
-            const { error } = await supabase.auth.signInWithPassword({
-                email: formData.email,
-                password: formData.password,
-            });
-            if (error) throw error;
-            
+            await signIn(formData.email, formData.password);
             toast.success("Command access granted. Welcome back, Recruiter.");
-            setTimeout(() => navigate("/recruiter-dashboard"), 1000);
+            navigate("/recruiter-dashboard");
         } catch (error: any) {
             toast.error(error.message || "Credential verification failed.");
         } finally {
@@ -60,37 +56,13 @@ export function RecruiterLogin() {
         e.preventDefault();
         setLoading(true);
         try {
-            const { data, error } = await supabase.auth.signUp({
-                email: formData.email,
-                password: formData.password,
-                options: {
-                    data: {
-                        full_name: formData.fullName,
-                        company_name: formData.companyName,
-                        role: 'recruiter',
-                    }
-                }
+            await signUp(formData.email, formData.password, {
+                fullName: formData.fullName,
+                companyName: formData.companyName,
+                role: "recruiter",
             });
-            if (error) throw error;
-
-            if (data.user) {
-                // Upsert profile
-                await supabase.from('profiles').upsert({
-                    id: data.user.id,
-                    email: formData.email,
-                    full_name: formData.fullName,
-                    company_name: formData.companyName,
-                    role: 'recruiter',
-                });
-                
-                await supabase.from('user_roles').upsert({
-                    user_id: data.user.id,
-                    role: 'recruiter',
-                });
-            }
-
             toast.success("Recruiter Protocol initialized. Account created.");
-            setTimeout(() => navigate("/recruiter-dashboard"), 1000);
+            navigate("/recruiter-dashboard");
         } catch (error: any) {
             toast.error(error.message || "Account initialization failed.");
         } finally {

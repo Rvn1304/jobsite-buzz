@@ -23,7 +23,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import * as XLSX from "xlsx";
-import { User as SupabaseUser } from "@supabase/supabase-js";
+import { AuthUser } from "@/contexts/AuthContext";
 import { 
     SidebarInset, 
     SidebarProvider, 
@@ -58,7 +58,7 @@ interface UploadResult {
 }
 
 interface RecruiterDashboardProps {
-  user?: SupabaseUser;
+  user?: AuthUser;
 }
 
 export const RecruiterDashboard = ({ user: propUser }: RecruiterDashboardProps) => {
@@ -73,7 +73,7 @@ export const RecruiterDashboard = ({ user: propUser }: RecruiterDashboardProps) 
 
   useEffect(() => {
     if (!authLoading && !user) {
-      navigate("/recruiter/auth");
+      navigate("/recruiter/login");
     }
   }, [authLoading, user, navigate]);
 
@@ -94,11 +94,8 @@ export const RecruiterDashboard = ({ user: propUser }: RecruiterDashboardProps) 
       if (error) throw error;
       setJobs(data || []);
     } catch (error: any) {
-      toast({
-        title: "Error",
-        description: "Failed to load jobs",
-        variant: "destructive",
-      });
+      console.warn("Unable to load recruiter jobs from Supabase:", error);
+      setJobs([]);
     } finally {
       setLoadingJobs(false);
     }

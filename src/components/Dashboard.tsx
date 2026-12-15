@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuthContext } from '@/contexts/AuthContext';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 
 
@@ -74,9 +75,11 @@ const Dashboard: React.FC<DashboardProps> = ({ user, userRole, setUserRole }) =>
         // Maybe refresh dashboard data here
     };
 
+    const { signOut } = useAuthContext();
+
     const handleSignOut = async () => {
         try {
-            await supabase.auth.signOut();
+            await signOut();
             navigate('/');
         } catch (error) {
             console.error('Error signing out:', error);

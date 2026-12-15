@@ -22,7 +22,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Background3D from "@/components/Background3D";
 import { toast as sonnerToast } from "sonner";
@@ -39,7 +38,7 @@ export const RecruiterAuth = () => {
   });
   
   const navigate = useNavigate();
-  const { user, profile, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading, signIn, signUp, signInWithGoogle } = useAuth();
 
   useEffect(() => {
     if (!authLoading && user && profile) {
@@ -57,43 +56,17 @@ export const RecruiterAuth = () => {
 
     try {
       if (isLogin) {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: formData.email,
-          password: formData.password,
-        });
-        if (error) throw error;
+        await signIn(formData.email, formData.password);
         sonnerToast.success("Access granted. Initializing Recruiter Hub.");
-        setTimeout(() => navigate("/recruiter-dashboard"), 1000);
+        navigate("/recruiter-dashboard");
       } else {
-        const { data: signUpData, error } = await supabase.auth.signUp({
-          email: formData.email,
-          password: formData.password,
-          options: {
-            data: {
-              full_name: formData.fullName,
-              company_name: formData.companyName,
-              role: "recruiter",
-            },
-          },
+        await signUp(formData.email, formData.password, {
+          fullName: formData.fullName,
+          companyName: formData.companyName,
+          role: "recruiter",
         });
-        if (error) throw error;
-
-        const newUser = signUpData.user;
-        if (newUser) {
-          await supabase.from("profiles").upsert({
-            id: newUser.id,
-            email: formData.email,
-            full_name: formData.fullName,
-            company_name: formData.companyName,
-            role: "recruiter",
-          });
-          await supabase.from("user_roles").upsert({
-            user_id: newUser.id,
-            role: "recruiter",
-          });
-        }
         sonnerToast.success("Enterprise protocol established. Welcome aboard.");
-        setTimeout(() => navigate("/recruiter-dashboard"), 1000);
+        navigate("/recruiter-dashboard");
       }
     } catch (error: any) {
       sonnerToast.error(error.message || "System error during authentication.");
@@ -104,20 +77,8 @@ export const RecruiterAuth = () => {
 
   const handleGoogleLogin = async () => {
     try {
-      // Save intended role to localStorage so we can retrieve it after redirect
-      localStorage.setItem("intended_role", "recruiter");
-      
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: window.location.origin + "/recruiter/login",
-          queryParams: {
-            access_type: 'offline',
-            prompt: 'consent',
-          }
-        },
-      });
-      if (error) throw error;
+      await signInWithGoogle("recruiter");
+      sonnerToast.success("Access granted. Initializing Recruiter Hub.");
     } catch (error: any) {
       sonnerToast.error(error.message || "Google authentication failed.");
     }

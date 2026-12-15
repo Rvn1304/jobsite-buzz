@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { AuthError } from "@supabase/supabase-js";
 import { Loader2, ArrowRight, Github, Mail, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
@@ -13,6 +12,7 @@ const Login = () => {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const { toast } = useToast();
+    const { signIn, signUp, signInWithGoogle } = useAuth();
     const [loading, setLoading] = useState(false);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -35,40 +35,29 @@ const Login = () => {
 
         try {
             if (isSignUp) {
-                const { error } = await supabase.auth.signUp({
-                    email,
-                    password,
-                    options: {
-                        data: {
-                            role: role,
-                            full_name: email.split("@")[0],
-                        },
-                    },
+                await signUp(email, password, {
+                    fullName: email.split("@")[0],
+                    role: role === "recruiter" ? "recruiter" : "user",
                 });
-                if (error) throw error;
                 toast({
-                    title: "Verification email sent",
-                    description: "Please check your inbox to confirm your account.",
+                    title: "Account created!",
+                    description: "You are now signed in.",
                 });
+                navigate(role === "recruiter" ? "/recruiter-dashboard" : "/candidate/dashboard");
             } else {
-                const { error } = await supabase.auth.signInWithPassword({
-                    email,
-                    password,
-                });
-                if (error) throw error;
+                await signIn(email, password);
                 toast({
                     title: "Welcome back!",
                     description: "You've successfully signed in.",
                 });
-                navigate(role === "recruiter" ? "/recruiter-dashboard" : "/dashboard");
+                navigate(role === "recruiter" ? "/recruiter-dashboard" : "/candidate/dashboard");
             }
         } catch (error: any) {
             console.error("Auth error:", error);
-            const authError = error as AuthError;
             toast({
                 variant: "destructive",
                 title: "Authentication Failed",
-                description: authError.message,
+                description: error.message,
             });
         } finally {
             setLoading(false);
@@ -78,17 +67,8 @@ const Login = () => {
     const handleGoogleLogin = async () => {
         setLoading(true);
         try {
-            const { error } = await supabase.auth.signInWithOAuth({
-                provider: "google",
-                options: {
-                    queryParams: {
-                        access_type: "offline",
-                        prompt: "consent",
-                    },
-                    redirectTo: window.location.origin,
-                },
-            });
-            if (error) throw error;
+            const profile = await signInWithGoogle(role === "recruiter" ? "recruiter" : "user");
+            navigate(profile.role === "recruiter" ? "/recruiter-dashboard" : "/candidate/dashboard");
         } catch (error: any) {
             console.error("Google auth error:", error);
             toast({

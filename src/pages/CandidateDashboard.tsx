@@ -40,7 +40,7 @@ import AppSidebar from '@/components/AppSidebar';
 import { useAuthContext } from '@/contexts/AuthContext';
 
 export const CandidateDashboard: React.FC = () => {
-    const { user, loading: authLoading } = useAuthContext();
+    const { user, loading: authLoading, signOut } = useAuthContext();
     const navigate = useNavigate();
     const location = useLocation();
     const [showOnboarding, setShowOnboarding] = useState(false);
@@ -66,7 +66,7 @@ export const CandidateDashboard: React.FC = () => {
 
     const handleSignOut = async () => {
         try {
-            await supabase.auth.signOut();
+            await signOut();
             navigate('/');
         } catch (error) {
             console.error('Error signing out:', error);

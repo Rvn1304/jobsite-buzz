@@ -19,7 +19,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import Background3D from "@/components/Background3D";
@@ -35,7 +34,7 @@ export function CandidateLogin() {
         fullName: "",
     });
 
-    const { user, profile, loading: authLoading } = useAuth();
+    const { user, profile, loading: authLoading, signIn, signUp, signInWithGoogle } = useAuth();
 
     useEffect(() => {
         if (!authLoading && user && profile) {
@@ -46,20 +45,8 @@ export function CandidateLogin() {
 
     const handleGoogleLogin = async () => {
         try {
-            // Save intended role to localStorage so we can retrieve it after redirect
-            localStorage.setItem("intended_role", "user");
-            
-            const { error } = await supabase.auth.signInWithOAuth({
-                provider: "google",
-                options: {
-                    redirectTo: window.location.origin + "/candidate/login",
-                    queryParams: {
-                        access_type: 'offline',
-                        prompt: 'consent',
-                    }
-                },
-            });
-            if (error) throw error;
+            await signInWithGoogle("user");
+            toast.success("Authentication successful. Welcome to the command center.");
         } catch (error: any) {
             toast.error(error.message || "Google authentication failed.");
         }
@@ -69,14 +56,9 @@ export function CandidateLogin() {
         e.preventDefault();
         setLoading(true);
         try {
-            const { error } = await supabase.auth.signInWithPassword({
-                email: formData.email,
-                password: formData.password,
-            });
-            if (error) throw error;
-            
+            await signIn(formData.email, formData.password);
             toast.success("Authentication successful. Welcome to the command center.");
-            setTimeout(() => navigate("/candidate/dashboard"), 1000);
+            navigate("/candidate/dashboard");
         } catch (error: any) {
             toast.error(error.message || "Identity verification failed.");
         } finally {
@@ -88,35 +70,12 @@ export function CandidateLogin() {
         e.preventDefault();
         setLoading(true);
         try {
-            const { data, error } = await supabase.auth.signUp({
-                email: formData.email,
-                password: formData.password,
-                options: {
-                    data: {
-                        full_name: formData.fullName,
-                        role: 'user',
-                    }
-                }
+            await signUp(formData.email, formData.password, {
+                fullName: formData.fullName,
+                role: "user",
             });
-            if (error) throw error;
-
-            if (data.user) {
-                // Upsert profile
-                await supabase.from('profiles').upsert({
-                    id: data.user.id,
-                    email: formData.email,
-                    full_name: formData.fullName,
-                    role: 'user',
-                });
-                
-                await supabase.from('user_roles').upsert({
-                    user_id: data.user.id,
-                    role: 'candidate',
-                });
-            }
-
             toast.success("Protocol initialized. Account created successfully.");
-            setTimeout(() => navigate("/candidate/dashboard"), 1000);
+            navigate("/candidate/dashboard");
         } catch (error: any) {
             toast.error(error.message || "Account initialization failed.");
         } finally {
