@@ -153,7 +153,7 @@ export const JobDetails = () => {
   const formatSalary = () => {
     if (!job.baseSalary) return null;
     const { minValue, maxValue, currency } = job.baseSalary;
-    const formatter = new Intl.NumberFormat("en-US", {
+    const formatter = new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", {
       style: "currency",
       currency,
       maximumFractionDigits: 0,
@@ -163,6 +163,13 @@ export const JobDetails = () => {
     }
     return minValue ? formatter.format(minValue) : null;
   };
+
+  const salaryUnitText = job.baseSalary?.unitText;
+  const salaryUnitFull = salaryUnitText === "MONTH" ? "/month" : salaryUnitText === "HOUR" ? "/hr" : salaryUnitText === "WEEK" ? "/week" : salaryUnitText === "DAY" ? "/day" : "/year";
+  const salaryUnitShort = salaryUnitText === "MONTH" ? "/mo" : salaryUnitText === "HOUR" ? "/hr" : "/yr";
+  const locationLabel = job.isRemote
+    ? "Remote"
+    : [job.jobLocation.addressLocality, job.jobLocation.addressRegion].filter(Boolean).join(", ");
 
   const getEmploymentTypeLabel = (type: string) => {
     const labels: Record<string, string> = {
@@ -186,7 +193,7 @@ export const JobDetails = () => {
     return `${Math.floor(diffDays / 30)} months ago`;
   };
 
-  const metaDescription = `${job.title} at ${job.hiringOrganization.name}. ${job.isRemote ? "Remote position" : `Located in ${job.jobLocation.addressLocality}, ${job.jobLocation.addressRegion}`}. ${formatSalary() ? `Salary: ${formatSalary()}/year.` : ""} Apply now on jobsite.buzz`;
+  const metaDescription = `${job.title} at ${job.hiringOrganization.name}. ${job.isRemote ? "Remote position" : `Located in ${locationLabel}`}. ${formatSalary() ? `Salary: ${formatSalary()}${salaryUnitFull}.` : ""} Apply now on jobsite.buzz`;
 
   return (
     <div className="min-h-screen bg-background">
@@ -248,10 +255,7 @@ export const JobDetails = () => {
                     <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                       <span className="flex items-center gap-1.5">
                         <MapPin className="w-4 h-4" />
-                        {job.isRemote 
-                          ? "Remote" 
-                          : `${job.jobLocation.addressLocality}, ${job.jobLocation.addressRegion}`
-                        }
+                        {locationLabel}
                       </span>
                       <span className="flex items-center gap-1.5">
                         <Briefcase className="w-4 h-4" />
@@ -260,7 +264,7 @@ export const JobDetails = () => {
                       {formatSalary() && (
                         <span className="flex items-center gap-1.5">
                           <DollarSign className="w-4 h-4" />
-                          {formatSalary()}/year
+                          {formatSalary()}{salaryUnitFull}
                         </span>
                       )}
                       <span className="flex items-center gap-1.5">
@@ -340,7 +344,7 @@ export const JobDetails = () => {
                     {formatSalary() && (
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Salary</span>
-                        <span className="font-medium">{formatSalary()}/yr</span>
+                        <span className="font-medium">{formatSalary()}{salaryUnitShort}</span>
                       </div>
                     )}
                     <div className="flex justify-between">

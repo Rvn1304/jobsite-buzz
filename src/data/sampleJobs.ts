@@ -3,6 +3,696 @@ import type { JobPosting } from "@/lib/seo/JobPostingSchema";
 // Sample job data for demonstration
 // In production, this would come from your database
 export const sampleJobs: JobPosting[] = [
+    // --- WAPCOS RECRUITMENT OPPORTUNITIES (DEC 2026) ---
+    {
+        id: "JB-WAPCOS-TPI-RDSS-2026-12",
+        title: "Technical Manpower – Field Engineers, Supervisors & Team Leaders (184 Posts)",
+        description: `<p><strong>[GOVT OF INDIA PSU RECRUITMENT – WAPCOS LIMITED]</strong></p>
+      <p><strong>Organization:</strong> WAPCOS Limited (A Mini Ratna-I PSU under Ministry of Jal Shakti, Govt. of India)</p>
+      <p><strong>Advertisement No.:</strong> WAPCOS/HR/TPI &amp; RDSS/TECH/2026</p>
+      <p><strong>Total Vacancies:</strong> 184 Posts (Temporary Consultant basis, initially 1 year, extendable)</p>
+      <p><strong>Key Roles:</strong></p>
+      <ul>
+        <li>Team Leaders &amp; Technical Experts (IT, Cyber Security, Smart Metering, SCADA, Distribution)</li>
+        <li>Field Engineers &amp; Junior Engineers</li>
+        <li>Field Supervisors</li>
+      </ul>
+      <p><strong>Project Locations:</strong> Uttar Pradesh, Chhattisgarh, Nagaland, Arunachal Pradesh, Gujarat, Haryana, Ladakh, and other states across India (TPI &amp; RDSS projects).</p>
+      <p><strong>Eligibility:</strong> Diploma, B.E./B.Tech. (Civil, Electrical, Mechanical, IT, etc.), MCA, MBA, CA, ICWA, or CMA with 2–18 years of relevant post-qualification experience depending on role. Maximum age: 58 years (as on 01.12.2026).</p>
+      <p><strong>Remuneration:</strong> ₹18,000 – ₹1,45,000 per month (consolidated, post-dependent).</p>
+      <p><strong>Important Dates:</strong> Opened 14 December 2026 | Last Date to Apply Online: <strong>3 January 2027</strong>.</p>
+      <p><strong>How to Apply:</strong> Register via mobile OTP and submit online at <a href="https://rep.wapcos.co.in" target="_blank" rel="noopener noreferrer">rep.wapcos.co.in</a> or check <a href="https://www.wapcos.co.in" target="_blank" rel="noopener noreferrer">www.wapcos.co.in</a>.</p>`,
+        datePosted: "2026-12-14",
+        validThrough: "2027-01-03",
+        employmentType: "CONTRACTOR",
+        hiringOrganization: {
+            name: "WAPCOS Limited (Govt. of India PSU)",
+            sameAs: "https://www.wapcos.co.in",
+            logo: "🏛️",
+        },
+        jobLocation: {
+            addressLocality: "Pan India (UP, Chhattisgarh, Nagaland, Arunachal Pradesh, Gujarat, Haryana)",
+            addressRegion: "All India",
+            addressCountry: "India",
+        },
+        baseSalary: {
+            currency: "INR",
+            minValue: 18000,
+            maxValue: 145000,
+            unitText: "MONTH",
+        },
+        isRemote: false,
+        directApply: false,
+        applyUrl: "https://rep.wapcos.co.in"
+    },
+    {
+        id: "JB-WAPCOS-QAQC-EXPERTS-2026-12",
+        title: "Empanelment of Retired Experts – Independent QA/QC Inspection",
+        description: `<p><strong>[GOVT OF INDIA PSU EMPANELMENT – WAPCOS LIMITED]</strong></p>
+      <p><strong>Organization:</strong> WAPCOS Limited (Ministry of Jal Shakti, Govt. of India)</p>
+      <p><strong>Advertisement No.:</strong> WAP/HR/Empt./Advt./2026-02</p>
+      <p><strong>Role Overview:</strong> Empanelment of Retired Experts for Independent Quality Assurance / Quality Control (QA/QC) Inspection of WAPCOS engineering and infrastructure projects.</p>
+      <p><strong>Closing Date:</strong> <strong>4 January 2027</strong></p>
+      <p><strong>How to Apply:</strong> View notification details on <a href="https://www.wapcos.co.in" target="_blank" rel="noopener noreferrer">www.wapcos.co.in</a> and apply via <a href="https://rep.wapcos.co.in" target="_blank" rel="noopener noreferrer">rep.wapcos.co.in</a>.</p>`,
+        datePosted: "2026-12-14",
+        validThrough: "2027-01-04",
+        employmentType: "CONTRACTOR",
+        hiringOrganization: {
+            name: "WAPCOS Limited (Govt. of India PSU)",
+            sameAs: "https://www.wapcos.co.in",
+            logo: "🏛️",
+        },
+        jobLocation: {
+            addressLocality: "Pan India",
+            addressRegion: "All India",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: false,
+        applyUrl: "https://rep.wapcos.co.in"
+    },
+    {
+        id: "JB-WAPCOS-EXPERT-DATABANK-2026",
+        title: "Expert Databank 2026 – Technical & Domain Specialists Empanelment",
+        description: `<p><strong>[GOVT OF INDIA PSU – CONTINUOUS EMPANELMENT]</strong></p>
+      <p><strong>Organization:</strong> WAPCOS Limited (Ministry of Jal Shakti, Govt. of India)</p>
+      <p><strong>Advertisement No.:</strong> EXPERT-DATABANK-2026</p>
+      <p><strong>Role Overview:</strong> Continuous empanelment into the WAPCOS Expert Databank 2026 across water resources, power, infrastructure, environmental, and management specializations.</p>
+      <p><strong>Closing Date:</strong> <strong>31 March 2027</strong></p>
+      <p><strong>How to Apply:</strong> Register and submit your profile online at <a href="https://rep.wapcos.co.in" target="_blank" rel="noopener noreferrer">rep.wapcos.co.in</a> or <a href="https://www.wapcos.co.in" target="_blank" rel="noopener noreferrer">www.wapcos.co.in</a>.</p>`,
+        datePosted: "2026-12-14",
+        validThrough: "2027-03-31",
+        employmentType: "CONTRACTOR",
+        hiringOrganization: {
+            name: "WAPCOS Limited (Govt. of India PSU)",
+            sameAs: "https://www.wapcos.co.in",
+            logo: "🏛️",
+        },
+        jobLocation: {
+            addressLocality: "Pan India",
+            addressRegion: "All India",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: false,
+        applyUrl: "https://rep.wapcos.co.in"
+    },
+
+    // --- FACEBOOK JOB UPDATES (15 DEC 2026) ---
+    {
+        id: "JB-FB-AMTRON-2026-12",
+        title: "DevOps, Cloud, Network & Trainee Software Engineer (5 Posts)",
+        description: `<p><strong>[GOVT OF ASSAM UNDERTAKING - WALK-IN INTERVIEW]</strong></p>
+      <p><strong>Organization:</strong> Assam Electronics Development Corporation Ltd. (AMTRON)</p>
+      <p><strong>Location:</strong> Industrial Estate, Bamunimaidan, Guwahati-781021, Assam</p>
+      <p><strong>Advt. No.:</strong> AEDC/HRD/ADV/661(A), Dtd: 08.12.2026</p>
+      <p><strong>Open Positions (Contractual):</strong></p>
+      <ul>
+        <li>DevOps &amp; Cloud Specialist (1 post)</li>
+        <li>Storage &amp; DR Expert (1 post)</li>
+        <li>Network &amp; Security Expert / Specialist (1 post)</li>
+        <li>Trainee Software Engineer (2 posts)</li>
+      </ul>
+      <p><strong>Important Dates &amp; Instructions:</strong></p>
+      <ul>
+        <li><strong>Pre-Registration Last Date:</strong> 31.12.2026 at <a href="https://recruitment.amtron.in" target="_blank" rel="noopener noreferrer">recruitment.amtron.in</a></li>
+        <li><strong>Walk-In Interview Date:</strong> 05.01.2027 at Guwahati (reporting time &amp; venue notified on website).</li>
+        <li>Bring registration acknowledgement, CV, original certificates, and one set of self-attested copies.</li>
+      </ul>`,
+        datePosted: "2026-12-15",
+        validThrough: "2026-12-31",
+        employmentType: "CONTRACTOR",
+        hiringOrganization: {
+            name: "AMTRON (Assam Electronics Development Corp. Ltd.)",
+            sameAs: "https://recruitment.amtron.in",
+            logo: "💻",
+        },
+        jobLocation: {
+            addressLocality: "Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: false,
+        applyUrl: "https://recruitment.amtron.in"
+    },
+    {
+        id: "JB-FB-AITEC-2026-12",
+        title: "Contract Management Specialist (CMS)",
+        description: `<p><strong>[GOVT OF ASSAM AUTONOMOUS BODY]</strong></p>
+      <p><strong>Organization:</strong> Assam Information Technology, Electronic &amp; Communication and Citizen Service Delivery Society (AITEC &amp; CSD Society)</p>
+      <p><strong>Location:</strong> Dispur, Guwahati-781006, Assam</p>
+      <p><strong>Reference:</strong> DIPR/DF/AT/1324/13-Dec-26</p>
+      <p><strong>Details:</strong> 1 post (purely contractual under AGSDP). Full eligibility, salary, and Terms of Reference (ToR) are available on <a href="https://aiteccsds.assam.gov.in" target="_blank" rel="noopener noreferrer">aiteccsds.assam.gov.in</a>.</p>
+      <p><strong>How to Apply:</strong> Apply in prescribed format via email only as instructed on the official website by <strong>4th January 2027</strong>.</p>`,
+        datePosted: "2026-12-15",
+        validThrough: "2027-01-04",
+        employmentType: "CONTRACTOR",
+        hiringOrganization: {
+            name: "AITEC & CSD Society (Govt. of Assam)",
+            sameAs: "https://aiteccsds.assam.gov.in",
+            logo: "🏛️",
+        },
+        jobLocation: {
+            addressLocality: "Dispur, Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: false,
+        applyUrl: "https://aiteccsds.assam.gov.in"
+    },
+    {
+        id: "JB-FB-BEL-2026-12",
+        title: "Trainee Engineer-I & Trainee Officer-I (155 Posts)",
+        description: `<p><strong>[PSU RECRUITMENT - WALK-IN SELECTION]</strong></p>
+      <p><strong>Company:</strong> Bharat Electronics Limited (BEL)</p>
+      <p><strong>Vacancies (Temporary):</strong></p>
+      <ul>
+        <li><strong>Engineering:</strong> Electronics (110), Mechanical (32), Computer Science (2), Electrical (2) — Anywhere in India (J&amp;K, Shillong, Port Blair, Leh Ladakh, Kolkata, Delhi-NCR, etc.)</li>
+        <li><strong>Officers:</strong> Finance (5), HR (2), Hindi (1), MSW (1) — Delhi-NCR only</li>
+      </ul>
+      <p><strong>Eligibility:</strong> 4-year B.E./B.Tech./B.Sc. Engineering for Engineering roles; MBA Finance / MBA HR / MA Hindi / MSW for Officer roles. Upper age limit: 28 years as on 01.12.2026 (UR/EWS).</p>
+      <p><strong>Walk-In Selection:</strong> Pre-Registered Walk-In Selection on <strong>27.12.2026</strong>. Visit the Careers section on <a href="https://www.bel-india.in" target="_blank" rel="noopener noreferrer">www.bel-india.in</a>.</p>`,
+        datePosted: "2026-12-15",
+        validThrough: "2026-12-27",
+        employmentType: "TEMPORARY",
+        hiringOrganization: {
+            name: "Bharat Electronics Limited (BEL)",
+            sameAs: "https://www.bel-india.in",
+            logo: "🛰️",
+        },
+        jobLocation: {
+            addressLocality: "Pan India (Shillong, Kolkata, Delhi-NCR)",
+            addressRegion: "All India",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: false,
+        applyUrl: "https://www.bel-india.in"
+    },
+    {
+        id: "JB-FB-RGU-2026-12",
+        title: "Research Associate-III (DHR-Funded Technical Resource Centre)",
+        description: `<p><strong>[UNIVERSITY RESEARCH POSITION]</strong></p>
+      <p><strong>Institution:</strong> The Assam Royal Global University</p>
+      <p><strong>Location:</strong> Guwahati, Assam</p>
+      <p><strong>Posts:</strong> 1 Post (DHR-funded Technical Resource Centre)</p>
+      <p><strong>Remuneration:</strong> ₹67,000 + ₹13,400 HRA per month</p>
+      <p><strong>Eligibility:</strong> Postgraduate degree with 3 years research experience and at least one SCI paper, OR Ph.D. in Biotechnology, Public Health, Life Sciences, Pharmacy, or allied fields. Desirable: experience in systematic reviews and meta-analyses. Age limit: 35 years.</p>
+      <p><strong>Important Dates:</strong> Last date to apply: 16 December 2026 | Interview: 18 December 2026.</p>
+      <p><strong>Contact:</strong> Dr. Rupesh Kumar (PI) at <a href="mailto:rkumar@rgu.ac">rkumar@rgu.ac</a></p>`,
+        datePosted: "2026-12-15",
+        validThrough: "2026-12-16",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "The Assam Royal Global University",
+            sameAs: "https://www.rgu.ac",
+            logo: "🎓",
+        },
+        jobLocation: {
+            addressLocality: "Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        baseSalary: {
+            currency: "INR",
+            minValue: 67000,
+            maxValue: 80400,
+            unitText: "MONTH",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "mailto:rkumar@rgu.ac"
+    },
+    {
+        id: "JB-FB-NECHRI-2026-12",
+        title: "General Surgeon (MS/DNB) & Receptionist (Female)",
+        description: `<p><strong>[HEALTHCARE RECRUITMENT]</strong></p>
+      <p><strong>Organization:</strong> North East Cancer Hospital and Research Institute</p>
+      <p><strong>Location:</strong> 11th Mile, Jorabat, Guwahati-23, Assam</p>
+      <p><strong>Open Roles:</strong></p>
+      <ul>
+        <li><strong>General Surgeon (1 No.):</strong> Qualification MS / DNB (experienced preferred)</li>
+        <li><strong>Receptionist (Female):</strong> Minimum Graduate (experienced preferred)</li>
+      </ul>
+      <p><strong>Salary:</strong> As per norms (Immediate recruitment).</p>
+      <p><strong>How to Apply:</strong> Email <a href="mailto:nechrighy@gmail.com">nechrighy@gmail.com</a> or call <strong>+91 9864070411</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "North East Cancer Hospital & Research Institute",
+            logo: "🏥",
+        },
+        jobLocation: {
+            addressLocality: "Jorabat, Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "mailto:nechrighy@gmail.com"
+    },
+    {
+        id: "JB-FB-APOLLO-UPCOMING-2026-12",
+        title: "Centre Manager, Nursing Staff, Technicians, Marketing & Front Office (13 Posts)",
+        description: `<p><strong>[UPCOMING HOSPITAL / CLINIC LAUNCH - GUWAHATI]</strong></p>
+      <p><strong>Organization:</strong> Upcoming Apollo Clinic, Guwahati</p>
+      <p><strong>Vacancies:</strong></p>
+      <ul>
+        <li>Centre Manager (1 post) — 5+ yrs exp in healthcare operations &amp; marketing</li>
+        <li>Technicians – Lab / Radiology (1 post) — Technical qualification &amp; 4+ yrs exp</li>
+        <li>Nursing Staff (2 posts) — ANM/GNM with 0–5 yrs exp</li>
+        <li>Marketing Executive (2 posts) — 0–5 yrs exp</li>
+        <li>Front Office Executive (2 posts) — 0–5 yrs exp</li>
+        <li>Digital Marketing Executive (1 post) — 0–2 yrs exp</li>
+        <li>Telecallers (2 posts) — 0–2 yrs exp</li>
+        <li>Phlebotomist (1 post) — 0–2 yrs exp</li>
+        <li>Accounts Executive (1 post) — 5 yrs exp with Tally</li>
+      </ul>
+      <p><strong>How to Apply:</strong> Send CV to <a href="mailto:drhealthcareguwahati@gmail.com">drhealthcareguwahati@gmail.com</a> or WhatsApp only at <strong>9954050268</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Apollo Clinic (Upcoming), Guwahati",
+            logo: "🏥",
+        },
+        jobLocation: {
+            addressLocality: "Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "mailto:drhealthcareguwahati@gmail.com"
+    },
+    {
+        id: "JB-FB-APOLLO-JYOTIKUCHI-2026-12",
+        title: "Receptionist, Lab Technician & GNM Nurse",
+        description: `<p><strong>[URGENT HEALTHCARE HIRING]</strong></p>
+      <p><strong>Organization:</strong> Apollo Clinic, Jyotikuchi, Lalganesh</p>
+      <p><strong>Location:</strong> Jyotikuchi, Lalganesh, Guwahati, Assam</p>
+      <p><strong>Roles &amp; Experience:</strong></p>
+      <ul>
+        <li><strong>Receptionist:</strong> 3 years experience in medical field</li>
+        <li><strong>Lab Technician:</strong> At least 3 years experience</li>
+        <li><strong>GNM Nurse:</strong> At least 1 year experience</li>
+      </ul>
+      <p><strong>How to Apply:</strong> Send Bio-Data to <strong>9864738130</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Apollo Clinic, Jyotikuchi",
+            logo: "🩺",
+        },
+        jobLocation: {
+            addressLocality: "Jyotikuchi, Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "tel:+919864738130"
+    },
+    {
+        id: "JB-FB-FORCE-MOTORS-2026-12",
+        title: "Dealer Sales Manager / AGM / DGM (Sales) & GM – Service",
+        description: `<p><strong>[AUTOMOTIVE LEADERSHIP ROLES]</strong></p>
+      <p><strong>Company:</strong> Force Motors Dealership</p>
+      <p><strong>Openings:</strong></p>
+      <ul>
+        <li><strong>Dealer Sales Manager / AGM / DGM (Sales):</strong> Graduate with 10+ years in automobile sales (commercial vehicles preferred), experience leading a team of 15–20, good knowledge of MS Office &amp; CRM.</li>
+        <li><strong>General Manager – Service:</strong> Relevant automobile industry experience and proven leadership skills.</li>
+      </ul>
+      <p><strong>How to Apply:</strong> Send CV to <a href="mailto:hr.sohaniforce@gmail.com">hr.sohaniforce@gmail.com</a> or contact <strong>99540 49176</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Force Motors Dealership",
+            logo: "🚙",
+        },
+        jobLocation: {
+            addressLocality: "Guwahati / Assam",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "mailto:hr.sohaniforce@gmail.com"
+    },
+    {
+        id: "JB-FB-ARKWELL-2026-12",
+        title: "Area Sales Manager – Assam",
+        description: `<p><strong>Company:</strong> Arkwell Pipe Fitting</p>
+      <p><strong>Location:</strong> Across Assam</p>
+      <p><strong>Eligibility:</strong> Graduate (any stream), 1–3 years sales experience (pipe fittings / building materials preferred), good communication &amp; interpersonal skills, willing to travel across Assam.</p>
+      <p><strong>Website:</strong> <a href="https://www.arkwellpipefitting.com" target="_blank" rel="noopener noreferrer">www.arkwellpipefitting.com</a> | <strong>Contact:</strong> 7069167855</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Arkwell Pipe Fitting",
+            sameAs: "https://www.arkwellpipefitting.com",
+            logo: "🔧",
+        },
+        jobLocation: {
+            addressLocality: "Across Assam",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: false,
+        applyUrl: "https://www.arkwellpipefitting.com"
+    },
+    {
+        id: "JB-FB-PEWS-2026-12",
+        title: "Marketing Executive cum Admission Coordinator",
+        description: `<p><strong>Organization:</strong> PEWS Group of Institutions (Amgaon, Bonda, Guwahati-26)</p>
+      <p><strong>Locations:</strong> Tura, Shillong, Itanagar, Imphal, Jorhat, Barpeta</p>
+      <p><strong>Eligibility:</strong> Any graduate with good communication skills (preferably experienced). Must have own easy and accessible space to set up an office for counselling.</p>
+      <p><strong>Contact:</strong> Call <strong>8811099994</strong> / <strong>8811183573</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "PEWS Group of Institutions",
+            logo: "🎓",
+        },
+        jobLocation: {
+            addressLocality: "Tura, Shillong, Itanagar, Imphal, Jorhat, Barpeta",
+            addressRegion: "North East India",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "tel:+918811099994"
+    },
+    {
+        id: "JB-FB-IAS-BONGAIGAON-2026-12",
+        title: "Teaching Faculty (Hindi TGT/PGT, Maths TGT, Physics PGT)",
+        description: `<p><strong>School:</strong> International Academy of Scholars</p>
+      <p><strong>Location:</strong> Bongaigaon, Assam</p>
+      <p><strong>Open Positions:</strong></p>
+      <ul>
+        <li>Hindi – TGT / PGT (1 post)</li>
+        <li>Mathematics – TGT (1 post)</li>
+        <li>Physics – PGT (1 post)</li>
+      </ul>
+      <p><strong>Salary:</strong> Negotiable</p>
+      <p><strong>How to Apply:</strong> Submit CV to <a href="mailto:principaliasbng@gmail.com">principaliasbng@gmail.com</a>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "International Academy of Scholars",
+            logo: "📚",
+        },
+        jobLocation: {
+            addressLocality: "Bongaigaon",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "mailto:principaliasbng@gmail.com"
+    },
+    {
+        id: "JB-FB-TINSUKIA-SCHOOL-2026-12",
+        title: "Subject Teachers (English, Hindi, Maths, Science, Social Science & Accountancy)",
+        description: `<p><strong>Organization:</strong> English Medium School, Tinsukia</p>
+      <p><strong>Location:</strong> Tinsukia, Assam</p>
+      <p><strong>Subjects:</strong> English, Hindi, Mathematics, Science, Social Science &amp; Accountancy</p>
+      <p><strong>Gross Salary:</strong> ₹14,000 / ₹16,000 / ₹18,000 per month (based on qualification &amp; experience)</p>
+      <p><strong>Eligibility:</strong> Qualified and experienced teachers.</p>
+      <p><strong>How to Apply:</strong> Apply via WhatsApp only at <strong>7663943889</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "English Medium School, Tinsukia",
+            logo: "🏫",
+        },
+        jobLocation: {
+            addressLocality: "Tinsukia",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        baseSalary: {
+            currency: "INR",
+            minValue: 14000,
+            maxValue: 18000,
+            unitText: "MONTH",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "https://wa.me/917663943889"
+    },
+    {
+        id: "JB-FB-NE-HERITAGE-2026-12",
+        title: "Hospitality Staff (Housekeeping, F&B Room Service & Cook)",
+        description: `<p><strong>Organization:</strong> NE Heritage Residency</p>
+      <p><strong>Location:</strong> Paltan Bazar, Guwahati, Assam</p>
+      <p><strong>Roles (Minimum 1 Year Experience Each):</strong></p>
+      <ul>
+        <li>Housekeeping</li>
+        <li>F&amp;B Cum Room Service</li>
+        <li>Dishwasher / Utility Chef / Cook (Indian &amp; Chinese)</li>
+      </ul>
+      <p><strong>Contact:</strong> Email <a href="mailto:neheritageresidency@gmail.com">neheritageresidency@gmail.com</a> or call <strong>+91 7099977944</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "NE Heritage Residency",
+            logo: "🏨",
+        },
+        jobLocation: {
+            addressLocality: "Paltan Bazar, Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "mailto:neheritageresidency@gmail.com"
+    },
+    {
+        id: "JB-FB-REAL-ESTATE-BDM-2026-12",
+        title: "Business Development Manager – Real Estate",
+        description: `<p><strong>Company:</strong> Guwahati-Based Real Estate Company</p>
+      <p><strong>Location:</strong> Guwahati, Assam</p>
+      <p><strong>Eligibility:</strong> At least 10 years of experience in lead generation and selling residential flats.</p>
+      <p><strong>How to Apply:</strong> Mail CV to <a href="mailto:discoveryvilla2020@rediffmail.com">discoveryvilla2020@rediffmail.com</a>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Discovery Villa / Guwahati Real Estate",
+            logo: "🏢",
+        },
+        jobLocation: {
+            addressLocality: "Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "mailto:discoveryvilla2020@rediffmail.com"
+    },
+    {
+        id: "JB-FB-LOTUS-TRADERS-2026-12",
+        title: "Sales Executives (Machinery & Construction Equipment)",
+        description: `<p><strong>Company:</strong> Lotus Traders</p>
+      <p><strong>Location:</strong> Guwahati, Assam</p>
+      <p><strong>Eligibility:</strong> Experienced Sales Executives; proven sales experience in machinery or construction equipment preferred.</p>
+      <p><strong>How to Apply:</strong> Send resume to <a href="mailto:lotustraders123@gmail.com">lotustraders123@gmail.com</a> or WhatsApp/Call <strong>7099077035</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Lotus Traders",
+            logo: "🚜",
+        },
+        jobLocation: {
+            addressLocality: "Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "mailto:lotustraders123@gmail.com"
+    },
+    {
+        id: "JB-FB-AGRO-MARKETING-2026-12",
+        title: "Agro-Chemical Marketing Executive (Agriculture Graduates)",
+        description: `<p><strong>Locations:</strong> Jorhat, Sivasagar, Makum, Sonari, Doom Dooma, Golaghat (Assam)</p>
+      <p><strong>Eligibility:</strong> B.Sc. Agriculture (with 3+ years experience) or M.Sc. Agriculture.</p>
+      <p><strong>How to Apply:</strong> Send CV to <a href="mailto:gassin.cv@gmail.com">gassin.cv@gmail.com</a> or contact <strong>8961753840</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Agro-Chemical Marketing (Assam)",
+            logo: "🌱",
+        },
+        jobLocation: {
+            addressLocality: "Jorhat, Sivasagar, Golaghat",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "mailto:gassin.cv@gmail.com"
+    },
+    {
+        id: "JB-FB-CIVIL-GHY-2026-12",
+        title: "Civil Engineer (Buildings – AutoCAD)",
+        description: `<p><strong>Company:</strong> Construction Company based in Guwahati</p>
+      <p><strong>Location:</strong> Guwahati, Assam</p>
+      <p><strong>Eligibility:</strong> Must know AutoCAD and have 5 years of experience in building construction.</p>
+      <p><strong>Contact:</strong> Call <strong>9085006000</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Guwahati Construction Co.",
+            logo: "🏗️",
+        },
+        jobLocation: {
+            addressLocality: "Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "tel:+919085006000"
+    },
+    {
+        id: "JB-FB-CIVIL-TURA-2026-12",
+        title: "Civil Engineers (2 Posts)",
+        description: `<p><strong>Location:</strong> Tura, Meghalaya</p>
+      <p><strong>Vacancies:</strong> 2 Posts</p>
+      <p><strong>Eligibility:</strong> 3–5 years of relevant work experience in civil engineering.</p>
+      <p><strong>Contact:</strong> Call <strong>7005174705</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Tura Civil Engineering Project",
+            logo: "🏗️",
+        },
+        jobLocation: {
+            addressLocality: "Tura",
+            addressRegion: "Meghalaya",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "tel:+917005174705"
+    },
+    {
+        id: "JB-FB-BORJHAR-TALLY-2026-12",
+        title: "Accounts / Tally Executive (Fresher or Experienced)",
+        description: `<p><strong>Location:</strong> Near SOS Road, Borjhar, Kamrup, Assam</p>
+      <p><strong>Eligibility:</strong> Male or female candidates (experienced or fresher) with Accounts / Tally knowledge.</p>
+      <p><strong>How to Apply:</strong> Send resume to <a href="mailto:milltd47@gmail.com">milltd47@gmail.com</a> or contact <strong>+91-8473894751</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Borjhar Commercial Firm",
+            logo: "📊",
+        },
+        jobLocation: {
+            addressLocality: "Borjhar, Kamrup",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "mailto:milltd47@gmail.com"
+    },
+    {
+        id: "JB-FB-COMPUTER-TEACHER-2026-12",
+        title: "Computer Teacher (DTP, TallyERP9, C++, Java)",
+        description: `<p><strong>Organization:</strong> Guwahati-Based Institute</p>
+      <p><strong>Location:</strong> Guwahati, Assam</p>
+      <p><strong>Eligibility:</strong> Sound knowledge of DTP, TallyERP9, C++, and Java.</p>
+      <p><strong>Contact:</strong> Call <strong>9864598734</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Guwahati Computer Institute",
+            logo: "🖥️",
+        },
+        jobLocation: {
+            addressLocality: "Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "tel:+919864598734"
+    },
+    {
+        id: "JB-FB-NGO-TI-2026-12",
+        title: "Project Manager & M&E Cum Accountant (Targeted Intervention Project)",
+        description: `<p><strong>[PUBLIC HEALTH NGO RECRUITMENT]</strong></p>
+      <p><strong>Openings:</strong></p>
+      <ul>
+        <li><strong>Project Manager (1 post):</strong> Post Graduate with 2–3 years experience in Public Health (preferably HIV/AIDS project).</li>
+        <li><strong>M&amp;E Cum Accountant (1 post):</strong> Post Graduate in Commerce with knowledge of Excel &amp; Tally and minimum 1 year experience in Public Health (preferably HIV/AIDS project).</li>
+      </ul>
+      <p><strong>Salary:</strong> As per NACO guidelines.</p>
+      <p><strong>How to Apply:</strong> Mail CV to <a href="mailto:vhaofassam2@gmail.com">vhaofassam2@gmail.com</a> by <strong>20 December 2026</strong>.</p>`,
+        datePosted: "2026-12-15",
+        validThrough: "2026-12-20",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Voluntary Health NGO (Assam TI Project)",
+            logo: "🤝",
+        },
+        jobLocation: {
+            addressLocality: "Guwahati / Assam",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "mailto:vhaofassam2@gmail.com"
+    },
+    {
+        id: "JB-FB-OFFICE-ASST-2026-12",
+        title: "Office Assistant (PGDCA)",
+        description: `<p><strong>Organization:</strong> Automotive / Commercial Dealership</p>
+      <p><strong>Eligibility:</strong> PGDCA qualification required.</p>
+      <p><strong>Contact:</strong> Call <strong>9706076994</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Assam Dealership",
+            logo: "📋",
+        },
+        jobLocation: {
+            addressLocality: "Guwahati / Assam",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "tel:+919706076994"
+    },
+    {
+        id: "JB-FB-PETSHOP-SALES-2026-12",
+        title: "Salesman / Salesgirl (Pet Shop & Veterinary Clinic)",
+        description: `<p><strong>Locations:</strong> Maligaon 3 No. Gate &amp; Dispur Lastgate, Guwahati, Assam</p>
+      <p><strong>Role:</strong> Salesman / Salesgirl at Pet Shop &amp; Veterinary Clinic.</p>
+      <p><strong>Contact:</strong> Phone <strong>9864064417</strong>.</p>`,
+        datePosted: "2026-12-15",
+        employmentType: "FULL_TIME",
+        hiringOrganization: {
+            name: "Pet Shop & Veterinary Clinic, Guwahati",
+            logo: "🐾",
+        },
+        jobLocation: {
+            addressLocality: "Maligaon & Dispur, Guwahati",
+            addressRegion: "Assam",
+            addressCountry: "India",
+        },
+        isRemote: false,
+        directApply: true,
+        applyUrl: "tel:+919864064417"
+    },
+
+    // --- EXISTING CURATED JOBS ---
     {
         id: "JB-MICRO1-GROWTH-EQUITY",
         title: "Growth Equity & Venture Financial Modeling Expert",

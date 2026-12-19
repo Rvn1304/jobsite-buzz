@@ -40,24 +40,26 @@ export const LandingPage = ({ showRecruiterVariant = false }: IndexProps) => {
   }
 
   return (
-    <div className="min-h-screen bg-background relative">
+    <div className="min-h-screen bg-transparent relative">
       <Background3D />
       {/* Google Job Posting Structured Data */}
       <WebsiteSchema />
       <OrganizationSchema />
       <MultipleJobPostingsSchema jobs={sampleJobs} />
       
-      <Navbar />
-      <Hero />
-      <ServicesSection />
-      <TrustedCompanies />
-      <FeaturedJobs />
-      <JobCategories />
-      <HowItWorks />
-      <FeaturesDashboard />
-      <CTASection />
-      <Footer />
-      <BackToTop />
+      <div className="relative z-10">
+        <Navbar />
+        <Hero />
+        <FeaturedJobs />
+        <ServicesSection />
+        <TrustedCompanies />
+        <JobCategories />
+        <HowItWorks />
+        <FeaturesDashboard />
+        <CTASection />
+        <Footer />
+        <BackToTop />
+      </div>
     </div>
   );
 };

@@ -50,7 +50,7 @@ const FeaturedJobs = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
             viewport={{ once: true }}
-            className="group flex flex-col bg-white/[0.02] border border-white/5 rounded-[40px] p-8 transition-all duration-500 hover:bg-white/[0.04] hover:shadow-[0_40px_80px_rgba(0,0,0,0.5)] hover:border-primary/20 hover:-translate-y-2 backdrop-blur-3xl relative overflow-hidden"
+            className="group flex flex-col glass-card rounded-[28px] p-7 transition-all duration-500 hover:-translate-y-2 relative overflow-hidden"
         >
           <div className="flex justify-between items-start mb-10">
             <div className="w-16 h-16 rounded-[24px] bg-white/5 border border-white/5 p-3 flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:bg-white/10 group-hover:border-white/10 shadow-2xl">
@@ -116,7 +116,7 @@ const FeaturedJobs = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
             viewport={{ once: true }}
-            className="group flex flex-col bg-white/[0.02] border border-white/5 rounded-[40px] p-8 transition-all duration-500 hover:bg-white/[0.04] hover:shadow-[0_40px_80px_rgba(0,0,0,0.5)] hover:border-primary/20 hover:-translate-y-2 backdrop-blur-3xl relative overflow-hidden"
+            className="group flex flex-col glass-card rounded-[28px] p-7 transition-all duration-500 hover:-translate-y-2 relative overflow-hidden"
         >
           <div className="flex justify-between items-start mb-10">
             <div className="w-16 h-16 rounded-[24px] bg-white/5 border border-white/5 p-3 flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:bg-white/10 group-hover:border-white/10 shadow-2xl">
@@ -166,31 +166,25 @@ const FeaturedJobs = () => {
   };
 
   return (
-    <section id="jobs" className="py-32 bg-[#020617] relative overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[20%] left-[-10%] w-[600px] h-[600px] bg-primary/5 rounded-full blur-[140px]" />
-        <div className="absolute bottom-[20%] right-[-10%] w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[140px]" />
-      </div>
-
+    <section id="jobs" className="py-24 relative overflow-hidden">
       <div className="container px-6 mx-auto relative z-10">
-        <div className="flex flex-col items-center text-center mb-24">
+        <div className="flex flex-col items-center text-center mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="space-y-6"
+            className="space-y-4"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#39FF14]/10 rounded-full text-[10px] font-black uppercase tracking-widest text-[#39FF14] border border-[#39FF14]/20">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-cyan-400/10 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300 border border-cyan-400/30">
                 <Sparkles className="w-3 h-3" />
-                High-Yield Opportunities
+                Featured Opportunities
             </div>
-            <h2 className="text-4xl md:text-7xl font-black mb-8 text-white leading-[0.9] tracking-tighter max-w-4xl mx-auto">
-              Hand-Picked <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#39FF14] via-[#0FF0FC] to-[#1F51FF] italic pr-8 -mr-6">Premium</span> Roles.
+            <h2 className="text-4xl md:text-6xl font-black mb-4 text-white leading-[1.02] tracking-tight max-w-4xl mx-auto">
+              Curated <span className="text-cyan-400 text-neon-cyan italic">Verified</span> Roles.
             </h2>
-            <p className="text-xl text-slate-400 max-w-2xl font-medium leading-relaxed mx-auto">
-              Verified remote nodes from elite recruiters, curated specially for the world's <span className="text-white font-bold">top-tier engineering talent.</span>
+            <p className="text-base sm:text-lg text-slate-300 max-w-2xl font-medium leading-relaxed mx-auto">
+              Live PSU, Tech, and Remote opportunities indexed directly for <span className="text-white font-bold">modern talent.</span>
             </p>
           </motion.div>
         </div>
@@ -212,21 +206,18 @@ const FeaturedJobs = () => {
         <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
             viewport={{ once: true }}
-            className="mt-24 flex justify-center"
+            className="mt-16 flex justify-center"
         >
-            <Button asChild size="lg" className="h-20 px-16 bg-white text-black hover:bg-slate-100 font-black rounded-[24px] shadow-2xl hover:scale-105 active:scale-95 transition-all text-xl group relative overflow-hidden">
+            <Button asChild size="lg" className="glass-btn-cyan h-14 px-10 text-cyan-200 font-bold rounded-2xl hover:scale-105 active:scale-95 transition-all text-sm uppercase tracking-[0.16em] group">
                 <Link to="/jobs">
-                    View All Jobs 
-                    <ArrowRight className="ml-4 w-6 h-6 group-hover:translate-x-2 transition-transform" />
+                    Explore All 165+ Jobs 
+                    <ArrowRight className="ml-3 w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
                 </Link>
             </Button>
         </motion.div>
       </div>
-      
-      {/* Grain Overlay */}
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] pointer-events-none" />
     </section>
   );
 };

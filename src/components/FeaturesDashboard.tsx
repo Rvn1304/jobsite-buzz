@@ -52,7 +52,7 @@ const features = [
 
 export const FeaturesDashboard = () => {
     return (
-        <section className="relative py-40 overflow-hidden bg-[#020617]">
+        <section className="relative py-28 overflow-hidden">
             {/* Background Neural Network simulation */}
             <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
                 <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px] animate-pulse" />

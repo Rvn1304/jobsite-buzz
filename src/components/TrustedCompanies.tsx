@@ -13,7 +13,7 @@ const TrustedCompanies = () => {
     ];
 
     return (
-        <section className="py-28 bg-[#020617] overflow-hidden border-y border-white/5 relative">
+        <section className="py-20 overflow-hidden border-y border-cyan-400/10 relative">
             {/* Subtle background mesh */}
             <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
             <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none" />

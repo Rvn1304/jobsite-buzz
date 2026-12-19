@@ -74,7 +74,7 @@ const JobCategories = () => {
     ];
 
     return (
-        <section className="py-32 bg-[#020617] relative overflow-hidden" id="categories">
+        <section className="py-24 relative overflow-hidden" id="categories">
             {/* Background Decor */}
             <div className="absolute inset-0 pointer-events-none opacity-20">
                 <div className="absolute top-1/2 left-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[140px] -translate-x-1/2" />

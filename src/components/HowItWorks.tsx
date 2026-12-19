@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import EditorialCollage from "./EditorialCollage";
 
 const HowItWorks = () => {
   const steps = [
@@ -44,78 +45,63 @@ const HowItWorks = () => {
   ];
 
   return (
-    <section className="py-32 relative overflow-hidden bg-[#020617]" id="how-it-works">
-      {/* Decorative Background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[10%] right-[-5%] w-[600px] h-[600px] bg-primary/5 rounded-full blur-[140px]" />
-        <div className="absolute bottom-[10%] left-[-5%] w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[140px]" />
-      </div>
-      
+    <section className="py-24 relative overflow-hidden" id="how-it-works">
       <div className="container px-6 mx-auto relative z-10">
-        <div className="flex flex-col items-center text-center mb-28">
+        <div className="flex flex-col items-center text-center mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="space-y-6"
+            className="space-y-4"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full text-[10px] font-black uppercase tracking-widest text-[#39FF14] border border-[#39FF14]/20">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-cyan-400/10 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300 border border-cyan-400/30">
                 <Cpu className="w-3 h-3" />
-                The Protocol
+                Work Process
             </div>
-            <h2 className="text-4xl md:text-7xl font-black text-white leading-[0.9] tracking-tighter mb-8 max-w-4xl mx-auto">
-              Accelerated <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#39FF14] via-[#0FF0FC] to-[#1F51FF] italic pr-8 -mr-6">Trajectory</span> Optimization.
+            <h2 className="text-4xl md:text-6xl font-black text-white leading-[1.02] tracking-tight mb-4 max-w-4xl mx-auto">
+              Accelerated <span className="text-cyan-400 text-neon-cyan italic">Hiring</span> Pipeline.
             </h2>
-            <p className="text-xl text-slate-400 max-w-2xl font-medium leading-relaxed mx-auto">
-              Stop job hunting. Start upgrading. We've optimized the hiring journey into three high-fidelity phases.
+            <p className="text-base sm:text-lg text-slate-300 max-w-2xl font-medium leading-relaxed mx-auto">
+              Three streamlined glassmorphic phases from profile indexing to direct recruiter connection.
             </p>
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-20 mb-40">
+        {/* Horizontal 01 - 02 - 03 Timeline */}
+        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+          <div className="hidden md:block absolute top-10 left-[16%] right-[16%] h-[2px] bg-gradient-to-r from-cyan-400/20 via-cyan-400/60 to-cyan-400/20 z-0" />
           {steps.map((step, index) => (
             <motion.div 
               key={index} 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: step.delay }}
+              transition={{ duration: 0.7, delay: step.delay }}
               viewport={{ once: true }}
-              className="group relative"
+              className="group glass-card rounded-[28px] p-8 relative z-10 flex flex-col items-center text-center"
             >
-              {/* Connector (Desktop) */}
-              {index < steps.length - 1 && (
-                <div className="hidden md:block absolute top-12 left-[80%] w-[40%] h-px bg-gradient-to-r from-white/10 to-transparent z-0" />
-              )}
-              
-              <div className="relative z-10 flex flex-col items-center md:items-start text-center md:text-left">
-                <div className={`w-24 h-24 rounded-[32px] bg-gradient-to-br ${step.color} p-6 flex items-center justify-center text-white shadow-2xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 mb-10`}>
-                  <step.icon className="w-full h-full" />
-                </div>
-                
-                <h3 className="text-3xl font-black text-white mb-4 tracking-tighter flex items-center gap-4">
-                  <span className="text-white/10 text-4xl italic font-black">0{index + 1}</span>
-                  {step.title}
-                </h3>
-                <p className="text-slate-400 font-bold leading-relaxed mb-8 text-lg">
-                  {step.description}
-                </p>
-                
-                <div className="flex items-center gap-2 text-[#39FF14] font-black text-[10px] uppercase tracking-[0.3em] opacity-0 group-hover:opacity-100 transition-all transform translate-y-4 group-hover:translate-y-0">
-                  Initialize Link <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </div>
+              <div className="w-16 h-16 rounded-2xl bg-[#04111E] border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-[0_0_24px_rgba(34,211,238,0.2)] group-hover:scale-110 transition-transform duration-300 mb-6 font-mono font-black text-lg">
+                0{index + 1}
               </div>
+              
+              <h3 className="text-xl font-black text-white mb-3 tracking-tight flex items-center gap-2">
+                <step.icon className="w-5 h-5 text-cyan-400" />
+                {step.title}
+              </h3>
+              <p className="text-slate-300 font-medium leading-relaxed text-sm">
+                {step.description}
+              </p>
             </motion.div>
           ))}
         </div>
 
         {/* Feature Cards Section */}
         <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="p-12 md:p-24 rounded-[64px] bg-white/[0.02] backdrop-blur-3xl border border-white/5 relative overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.5)] group"
+            className="p-8 md:p-14 rounded-[36px] glass-panel relative overflow-hidden group"
         >
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#39FF14]/5 rounded-full blur-[140px] -mr-48 -mt-48 transition-transform duration-1000 group-hover:scale-125" />
             
@@ -158,27 +144,7 @@ const HowItWorks = () => {
                 </div>
                 
                 <div className="lg:w-1/2 w-full">
-                    <div className="aspect-square rounded-[64px] bg-gradient-to-br from-white/[0.05] to-transparent border border-white/10 p-4 relative group">
-                        <div className="w-full h-full bg-[#030816] rounded-[52px] relative overflow-hidden flex items-center justify-center border border-white/5 shadow-inner">
-                            {/* Animated Gradients */}
-                            <div className="absolute inset-0 bg-gradient-to-tr from-[#39FF14]/10 via-transparent to-blue-600/10 animate-pulse" />
-                            
-                            <div className="text-center p-12 relative z-10 scale-125 transition-transform duration-1000 group-hover:scale-150">
-                                <div className="relative mb-12">
-                                    <Zap className="w-24 h-24 text-primary mx-auto opacity-50 relative z-10" />
-                                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-primary/20 rounded-full blur-2xl animate-pulse" />
-                                </div>
-                                <div className="space-y-4">
-                                    <div className="h-2.5 w-40 bg-white/10 rounded-full mx-auto" />
-                                    <div className="h-2.5 w-60 bg-primary/20 rounded-full mx-auto" />
-                                    <div className="h-2.5 w-32 bg-white/10 rounded-full mx-auto" />
-                                </div>
-                            </div>
-
-                            {/* Circuit Pattern Overlay */}
-                            <div className="absolute inset-0 opacity-[0.05] pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/circuit-board.png')] select-none" />
-                        </div>
-                    </div>
+                    <EditorialCollage />
                 </div>
             </div>
         </motion.div>

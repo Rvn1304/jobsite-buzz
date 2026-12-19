@@ -85,33 +85,17 @@ const ServicesSection = () => {
     };
 
     return (
-        <section id="services" className="relative py-32 overflow-hidden bg-[#020617] selection:bg-primary/30">
-            {/* Background Glows */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none opacity-20">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-600/10 rounded-full blur-[120px]" />
-                <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-600/5 rounded-full blur-[100px]" />
-            </div>
-
+        <section id="services" className="relative py-24 overflow-hidden selection:bg-cyan-400/30">
             <div className="container relative z-10 mx-auto px-6 sm:px-10">
-                <div className="text-center mb-24 relative">
-                    <motion.div 
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        className="absolute -top-12 left-1/2 -translate-x-1/2"
-                    >
-                         <div className="px-8 py-3 bg-gradient-to-r from-red-600 via-rose-600 to-red-600 text-white text-[12px] font-black uppercase tracking-[0.4em] rounded-full shadow-[0_0_40px_rgba(225,29,72,0.4)] animate-pulse border border-white/20">
-                            Massive $3 Launch Offer
-                         </div>
-                    </motion.div>
-                    
+                <div className="text-center mb-16 relative">
                     <motion.div 
                         initial={{ opacity: 0, y: 10 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 px-6 py-2 bg-primary/10 border border-primary/20 rounded-full text-primary mb-6"
+                        className="inline-flex items-center gap-2 px-5 py-1.5 bg-cyan-400/10 border border-cyan-400/30 rounded-full text-cyan-300 mb-5"
                     >
-                        <Sparkles className="w-4 h-4 animate-pulse" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.3em]">Quantum Accelerators</span>
+                        <Sparkles className="w-3.5 h-3.5 animate-pulse" />
+                        <span className="text-[10px] font-bold uppercase tracking-[0.24em]">Career Accelerators • Launch Access</span>
                     </motion.div>
                     
                     <motion.h2 
@@ -119,9 +103,9 @@ const ServicesSection = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
-                        className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-8 leading-none"
+                        className="text-4xl md:text-6xl font-black text-white tracking-tight mb-5 leading-none"
                     >
-                        Our <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#39FF14] via-[#0FF0FC] to-[#1F51FF] italic pr-8 -mr-6">Services</span>
+                        Intelligent <span className="text-cyan-400 text-neon-cyan italic">Services</span>
                     </motion.h2>
                     
                     <motion.p 
@@ -129,13 +113,13 @@ const ServicesSection = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.2 }}
-                        className="text-xl text-slate-400 max-w-2xl mx-auto font-medium"
+                        className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto font-medium"
                     >
-                        Choose the perfect neural plan to accelerate your career journey with big discounted access.
+                        Frosted glassmorphic tools engineered to match your skills, optimize ATS scores, and accelerate hiring.
                     </motion.p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
                     {services.map((service, index) => (
                         <motion.div
                             key={index}
@@ -145,73 +129,66 @@ const ServicesSection = () => {
                             transition={{ delay: index * 0.1 }}
                             className="group relative"
                         >
-                            {/* Card Hover Glow */}
-                            <div className="absolute -inset-1 bg-gradient-to-r from-primary/50 to-indigo-500/50 rounded-[44px] blur-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
-                            
-                            <div className={`h-full bg-white/5 backdrop-blur-3xl border ${service.isPremium ? "border-primary/40 shadow-[0_0_40px_rgba(59,130,246,0.1)]" : "border-white/5"} rounded-[40px] p-10 flex flex-col relative overflow-hidden transition-all duration-500 hover:translate-y-[-8px]`}>
+                            <div className={`h-full glass-card rounded-[28px] p-8 flex flex-col relative overflow-hidden transition-all duration-500 hover:-translate-y-2 ${service.isPremium ? "border-cyan-400/45 shadow-[0_0_40px_rgba(34,211,238,0.14)]" : ""}`}>
                                 {service.isPremium && (
                                     <div className="absolute top-6 right-6">
-                                        <div className="px-4 py-1.5 bg-primary text-slate-950 text-[9px] font-black uppercase tracking-[0.2em] rounded-full shadow-lg shadow-primary/20">
-                                            Premium
+                                        <div className="px-3.5 py-1 bg-cyan-400 text-[#030912] text-[9px] font-black uppercase tracking-[0.2em] rounded-full shadow-[0_0_15px_rgba(34,211,238,0.45)]">
+                                            Popular
                                         </div>
                                     </div>
                                 )}
 
                                 {/* Icon Engineering */}
-                                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.accent} p-[1px] mb-8 shadow-xl shadow-indigo-500/10`}>
-                                    <div className="w-full h-full bg-[#020617] rounded-2xl flex items-center justify-center">
-                                        <service.icon className="w-8 h-8 text-white" />
-                                    </div>
+                                <div className="w-14 h-14 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(34,211,238,0.15)]">
+                                    <service.icon className="w-7 h-7 text-cyan-300" />
                                 </div>
 
-                                <h3 className="text-2xl font-black text-white tracking-tight mb-4 uppercase">{service.title}</h3>
-                                <p className="text-slate-400 font-medium text-sm leading-relaxed mb-8 flex-grow">
+                                <h3 className="text-xl font-black text-white tracking-tight mb-3 uppercase">{service.title}</h3>
+                                <p className="text-slate-300 font-medium text-sm leading-relaxed mb-6 flex-grow">
                                     {service.description}
                                 </p>
 
                                 {/* Pricing Module */}
-                                <div className="mb-10">
+                                <div className="mb-8">
                                     <div className="flex items-baseline gap-3">
                                         {service.originalPrice && (
-                                            <span className="text-slate-500 font-bold line-through text-lg decoration-red-500/50 decoration-2">
+                                            <span className="text-slate-500 font-bold line-through text-base">
                                                 ${service.originalPrice}
                                             </span>
                                         )}
                                         <div className="flex items-baseline gap-1">
-                                            <span className="text-4xl font-black bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent italic">
+                                            <span className="text-3xl font-black text-white">
                                                 {service.price === "Free" ? "Free" : `$${service.price}`}
                                             </span>
-                                            {service.period && <span className="text-sm font-black text-slate-500 uppercase tracking-widest">{service.period}</span>}
+                                            {service.period && <span className="text-xs font-bold text-cyan-300 uppercase tracking-widest">{service.period}</span>}
                                         </div>
                                     </div>
                                     {service.price !== "Free" && (
-                                        <div className="text-[10px] font-black text-emerald-400 uppercase tracking-[0.2em] mt-2 animate-pulse">
-                                            Special Discount Active
+                                        <div className="text-[10px] font-bold text-cyan-300 uppercase tracking-[0.2em] mt-1.5">
+                                            Launch Offer Active
                                         </div>
                                     )}
                                 </div>
 
                                 {/* Feature Protocol */}
-                                <div className="space-y-4 mb-10">
+                                <div className="space-y-3 mb-8">
                                     {service.features.map((feature, i) => (
                                         <div key={i} className="flex items-center gap-3 group/item">
-                                            <div className="w-6 h-6 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 group-hover/item:scale-110 transition-transform">
-                                                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                            <div className="w-5 h-5 rounded-md bg-cyan-400/10 flex items-center justify-center border border-cyan-400/30">
+                                                <Check className="w-3 h-3 text-cyan-300" />
                                             </div>
-                                            <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wide group-hover/item:text-white transition-colors">{feature}</span>
+                                            <span className="text-xs font-semibold text-slate-300 group-hover/item:text-white transition-colors">{feature}</span>
                                         </div>
                                     ))}
                                 </div>
 
                                 <Button 
                                     onClick={() => handleServiceClick(service.title)}
-                                    className={`w-full h-16 rounded-[24px] font-black text-xs uppercase tracking-[0.2em] transition-all duration-300 shadow-xl shadow-indigo-500/10 hover:scale-[1.02] active:scale-95 text-white border-0 ${
-                                    service.isPremium 
-                                    ? "bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500" 
-                                    : service.title === "AI Job Search"
-                                    ? "bg-[#2563EB] hover:bg-blue-600"
-                                    : "bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-400 hover:to-indigo-500"
-                                }`}>
+                                    className={`w-full h-12 rounded-xl font-bold text-xs uppercase tracking-[0.16em] transition-all duration-300 ${
+                                      service.isPremium
+                                        ? "bg-cyan-400 hover:bg-cyan-300 text-[#030912] shadow-[0_0_25px_rgba(34,211,238,0.35)]"
+                                        : "glass-btn-cyan text-cyan-200"
+                                    }`}>
                                     Get Started
                                 </Button>
                             </div>
@@ -224,22 +201,20 @@ const ServicesSection = () => {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="mt-20 p-8 bg-white/[0.02] border border-white/5 rounded-[40px] flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left"
+                    className="mt-14 p-6 glass-panel rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left"
                 >
-                    <div className="flex items-center gap-6">
-                        <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20">
-                            <Cpu className="w-8 h-8 text-primary" />
+                    <div className="flex items-center gap-5">
+                        <div className="w-12 h-12 rounded-2xl bg-cyan-400/10 flex items-center justify-center border border-cyan-400/25">
+                            <Cpu className="w-6 h-6 text-cyan-300" />
                         </div>
                         <div>
-                            <div className="text-lg font-black text-white tracking-tight uppercase">Infrastructure Ready</div>
-                            <div className="text-xs font-bold text-slate-500 mt-1 uppercase tracking-widest">All services optimized for ATS Quantum V2.0</div>
+                            <div className="text-base font-black text-white tracking-tight uppercase">Infrastructure Ready</div>
+                            <div className="text-xs font-semibold text-slate-400 mt-0.5 uppercase tracking-wider">Optimized for ATS Quantum V2.0</div>
                         </div>
                     </div>
-                    <div className="flex gap-4">
-                        <div className="flex items-center gap-4 text-[9px] font-black text-primary/50 uppercase tracking-[0.2em]">
-                             <Shield className="w-4 h-4" />
-                             <span>AES-256 Encryption active</span>
-                        </div>
+                    <div className="flex items-center gap-3 text-[10px] font-bold text-cyan-300/80 uppercase tracking-[0.2em]">
+                         <Shield className="w-4 h-4" />
+                         <span>Encrypted Career Data</span>
                     </div>
                 </motion.div>
             </div>

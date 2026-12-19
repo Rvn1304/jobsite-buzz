@@ -66,6 +66,34 @@ export const JobList = ({
         return dayDifference < 7;
     };
 
+    const formatSalaryBadge = (job: {
+        salary_min: number | null;
+        salary_max: number | null;
+        salary_currency: string | null;
+        salary_unit: string | null;
+    }) => {
+        if (!job.salary_min && !job.salary_max) return "Competitive";
+        const currency = job.salary_currency || "USD";
+        const unit = job.salary_unit === "MONTH" ? "/mo" : job.salary_unit === "HOUR" ? "/hr" : "";
+        const formatVal = (val: number) => {
+            if (currency === "INR") {
+                if (val >= 100000 && job.salary_unit !== "MONTH") {
+                    return `₹${(val / 100000).toFixed(1).replace(/\.0$/, "")}L`;
+                }
+                return `₹${val.toLocaleString("en-IN")}`;
+            }
+            if (currency === "USD") {
+                return val >= 1000 ? `$${(val / 1000).toFixed(0)}k` : `$${val}`;
+            }
+            const prefix = currency === "AED" ? "AED " : currency === "GBP" ? "£" : currency === "EUR" ? "€" : `${currency} `;
+            return `${prefix}${val.toLocaleString("en-US")}`;
+        };
+        if (job.salary_min && job.salary_max) {
+            return `${formatVal(job.salary_min)} - ${formatVal(job.salary_max)}${unit}`;
+        }
+        return `${formatVal((job.salary_min || job.salary_max)! )}${unit}`;
+    };
+
     if (error) {
         return (
             <div className="rounded-3xl border border-destructive/20 bg-destructive/10 p-8 text-center text-destructive backdrop-blur-xl">
@@ -183,9 +211,7 @@ export const JobList = ({
                                 <div className="flex flex-wrap gap-3 mb-8">
                                     <div className="flex items-center px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[12px] font-bold text-slate-300 gap-2">
                                         <DollarSign className="w-3.5 h-3.5 text-slate-500" />
-                                        {job.salary_min && job.salary_max 
-                                            ? `$${(job.salary_min/1000).toFixed(0)}k - $${(job.salary_max/1000).toFixed(0)}k`
-                                            : "Competitive"}
+                                        {formatSalaryBadge(job)}
                                     </div>
                                     <div className="flex items-center px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[12px] font-bold text-slate-300 gap-2">
                                         <Timer className="w-3.5 h-3.5 text-slate-500" />

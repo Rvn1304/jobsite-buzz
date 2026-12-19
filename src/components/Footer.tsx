@@ -57,7 +57,7 @@ const Footer = () => {
     ];
 
     return (
-        <footer className="relative bg-[#020617] border-t border-white/5 pt-24 pb-12 overflow-hidden selection:bg-[#39FF14]/30">
+        <footer className="relative bg-[#030912]/80 backdrop-blur-xl border-t border-cyan-400/15 pt-20 pb-12 overflow-hidden selection:bg-cyan-400/30">
             {/* Background Effects */}
             <div className="absolute inset-0 pointer-events-none opacity-20">
                 <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-[#39FF14]/10 rounded-full blur-[120px]" />
